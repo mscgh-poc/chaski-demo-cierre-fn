@@ -1,0 +1,6 @@
+{
+  "name": "chaski-function-devcontainer",
+  "image": "node:24.22.0-alpine",
+  "remoteUser": "node",
+  "workspaceFolder": "/workspace"
+}

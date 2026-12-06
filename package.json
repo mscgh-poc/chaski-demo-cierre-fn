@@ -1,0 +1,11 @@
+{
+  "name": "chaski-demo-cierre-fn",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Function HTTP+Azurite integrada H12",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/function.test.mjs"
+  }
+}

@@ -1,0 +1,31 @@
+services:
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:3.33.0
+    command: azurite-queue --queueHost 0.0.0.0 --queuePort 10001 --location /data --silent
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:10001/devstoreaccount1').catch(() => process.exit(1))"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+    ports:
+      - "127.0.0.1:10001:10001"
+  function-app:
+    image: node:24.22.0-alpine
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace:ro
+    environment:
+      PORT: "7071"
+      AZURITE_QUEUE_URL: "http://azurite:10001/devstoreaccount1"
+      QUEUE_NAME: "chaski-events"
+    ports:
+      - "127.0.0.1:7071:7071"
+    command: node src/server.mjs
+    depends_on:
+      azurite:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:7071/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 2s
+      timeout: 5s
+      retries: 30

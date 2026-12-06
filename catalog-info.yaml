@@ -1,0 +1,14 @@
+{
+  "apiVersion": "backstage.io/v1alpha1",
+  "kind": "Component",
+  "metadata": {
+    "name": "chaski-demo-cierre-fn",
+    "description": "Function HTTP+Azurite integrada H12"
+  },
+  "spec": {
+    "type": "function",
+    "lifecycle": "experimental",
+    "owner": "group:default/chaski-development",
+    "system": "system:default/chaski-demo"
+  }
+}
